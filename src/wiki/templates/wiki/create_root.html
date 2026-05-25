@@ -19,23 +19,20 @@
   {% endfor %}
   {% endaddtoblock %}
 
-  <h1>{% trans "Congratulations!" %}</h1>
-  <p class="lead">
+  <h1 class="title">{% trans "Congratulations!" %}</h1>
+  <p class="subtitle">
     {% trans "You have django-wiki installed... but there are no articles. So it's time to create the first one, the root article." %}
     {% trans "In the beginning, it will only be editable by administrators, but you can define permissions after." %}
   </p>
 
-  <h2 class="page-header">{% trans "Root article" %}</h2>
+  <h2 class="title is-4">{% trans "Root article" %}</h2>
 
-  <form method="POST" class="form-horizontal">
+  <form method="POST">
     {% wiki_form form %}
-    <div class="form-group form-actions">
-      <div class="col-lg-2"></div>
-      <div class="col-lg-10">
-        <button type="submit" name="save_changes" class="btn btn-primary btn-lg">
-          {% trans "Create root" %} &raquo;
-        </button>
-      </div>
+    <div class="form-actions">
+      <button type="submit" name="save_changes" class="button is-primary is-large">
+        {% trans "Create root" %} &raquo;
+      </button>
     </div>
   </form>
 

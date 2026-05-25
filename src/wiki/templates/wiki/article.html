@@ -11,26 +11,24 @@
 {% block wiki_contents %}
 
   <div id="article-container">
-   <nav id="article-menu" class="navbar navbar-expand-md nav-pills">
-    <ul class="navbar-nav w-75">
-    <li class="float-left nav-item" id="article-title-li">
-        <h1 id="article-title">
-          {{ article.current_revision.title }}
-          <small style="font-size: 14px;">
-            {% if urlpath.parent %}
-            <a href="{% url 'wiki:get' path=urlpath.path %}" class="nav-link"><span class="fa fa-bookmark"></span> {{ urlpath.slug }}</a>
-            {% endif %}
-            {% if article.current_revision.locked %}
-              <span class="fa fa-lock"></span> {% trans "locked" %}
-            {% endif %}
-          </small>
-        </h1>
-      </li>
-    </ul>
-     <ul class="nav navbar-nav ml-auto w-100 justify-content-end">
-      {% include "wiki/includes/article_menu.html" %}
-    </ul>
-   </nav>
+    <h1 id="article-title" class="title is-3 mb-2">
+      {{ article.current_revision.title }}
+      <small class="is-size-6">
+        {% if urlpath.parent %}
+        <a href="{% url 'wiki:get' path=urlpath.path %}">
+          <span class="icon"><i class="fa fa-bookmark"></i></span> {{ urlpath.slug }}
+        </a>
+        {% endif %}
+        {% if article.current_revision.locked %}
+          <span class="icon"><i class="fa fa-lock"></i></span> {% trans "locked" %}
+        {% endif %}
+      </small>
+    </h1>
+    <div class="tabs" id="article-menu">
+      <ul>
+        {% include "wiki/includes/article_menu.html" %}
+      </ul>
+    </div>
     <div>
       {% block wiki_contents_tab %}
       {% endblock %}
@@ -40,5 +38,5 @@
 {% endblock %}
 
 {% block wiki_footer_prepend %}
-  <p style="margin-bottom: 10px;"><em>{% trans "This article was last modified:" %} {{ article.current_revision.modified }}</em></p>
+  <p class="mb-3"><em>{% trans "This article was last modified:" %} {{ article.current_revision.modified }}</em></p>
 {% endblock %}

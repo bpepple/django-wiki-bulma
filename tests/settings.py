@@ -15,6 +15,7 @@ SITE_ID = 1
 ROOT_URLCONF = "tests.testdata.urls"
 INSTALLED_APPS = [
     "tests.testdata",
+    "django_simple_bulma",
     "django.contrib.auth.apps.AuthConfig",
     "django.contrib.contenttypes.apps.ContentTypesConfig",
     "django.contrib.sessions.apps.SessionsConfig",
@@ -67,3 +68,19 @@ TEMPLATES = [
 ]
 
 LOGIN_REDIRECT_URL = reverse_lazy("wiki:get", kwargs={"path": ""})
+
+STATICFILES_FINDERS = [
+    "django.contrib.staticfiles.finders.FileSystemFinder",
+    "django.contrib.staticfiles.finders.AppDirectoriesFinder",
+    "django_simple_bulma.finders.SimpleBulmaFinder",
+]
+
+from django.contrib.messages import constants as message_constants  # noqa: E402
+
+MESSAGE_TAGS = {
+    message_constants.DEBUG: "notification is-light",
+    message_constants.INFO: "notification is-info is-light",
+    message_constants.SUCCESS: "notification is-success is-light",
+    message_constants.WARNING: "notification is-warning is-light",
+    message_constants.ERROR: "notification is-danger is-light",
+}

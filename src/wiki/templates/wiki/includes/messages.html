@@ -1,8 +1,7 @@
 {% if messages %}
-  <!-- Messages for this instance -->
   {% for message in messages %}
-    <div class="{{ message.css_class }}">
-      <a class="close" data-dismiss="alert" href="#">&times;</a>
+    <div class="{{ message.tags }}">
+      <button class="delete"></button>
       {{ message }}
     </div>
   {% endfor %}

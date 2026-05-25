@@ -1,10 +1,6 @@
 {% comment %}
-
-  This reusable code is shared between different templates and different inheritors of
-  BaseRevision.
-
+  Reusable revision info shared between templates and BaseRevision inheritors.
 {% endcomment %}
-
 
 {% load wiki_tags i18n %}
 {% if not hidedate %}{{ revision.created }} {% endif %}
@@ -26,14 +22,14 @@
   <strong>*</strong>
 {% endif %}
 {% if revision.deleted %}
-<span class="badge badge-important">{% trans "deleted" %}</span>
+<span class="tag is-danger">{% trans "deleted" %}</span>
 {% endif %}
 {% if revision.previous_revision.deleted and not revision.deleted %}
-<span class="badge badge-success">{% trans "restored" %}</span>
+<span class="tag is-success">{% trans "restored" %}</span>
 {% endif %}
 {% if revision.locked %}
-<span class="badge badge-dark">{% trans "locked" %}</span>
+<span class="tag is-dark">{% trans "locked" %}</span>
 {% endif %}
 {% if revision.previous_revision.locked and not revision.locked %}
-<span class="badge badge-dark">{% trans "unlocked" %}</span>
+<span class="tag is-dark">{% trans "unlocked" %}</span>
 {% endif %}

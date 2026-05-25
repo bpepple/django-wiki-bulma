@@ -22,6 +22,7 @@ ALLOWED_HOSTS = [
 # and https://github.com/django-wiki/django-wiki/pull/1325
 # SESSION_COOKIE_DOMAIN = ".localhost"
 SESSION_COOKIE_SECURE = False
+SESSION_COOKIE_DOMAIN = None
 
 try:
     import debug_toolbar  # @UnusedImport

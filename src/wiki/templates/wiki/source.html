@@ -7,12 +7,9 @@
 {% block wiki_contents_tab %}
 
 {% if article.current_revision.locked %}
-<p class="lead">{% trans "This article is currently locked for editing." %}</p>
+<p class="subtitle">{% trans "This article is currently locked for editing." %}</p>
 {% endif %}
 
-<pre class="pre-scrollable highlight"><code>
-  {{ article.current_revision.content }}
-</code>
-</pre>
+<pre class="highlight"><code>{{ article.current_revision.content }}</code></pre>
 
 {% endblock %}

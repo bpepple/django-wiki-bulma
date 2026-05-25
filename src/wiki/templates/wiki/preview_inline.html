@@ -4,30 +4,30 @@
 {% block wiki_body %}
 
   {% if revision %}
-    <div class="alert alert-info">
+    <div class="notification is-info is-light">
       <strong>{% trans "Previewing revision" %}:</strong>
       {% include "wiki/includes/revision_info.html" %}
     </div>
   {% endif %}
 
   {% if merge %}
-    <div class="alert alert-info">
+    <div class="notification is-info is-light">
       <strong>{% trans "Previewing merge between" %}:</strong>
       {% include "wiki/includes/revision_info.html" with revision=merge1 %}
       <strong>{% trans "and" %}</strong>
       {% include "wiki/includes/revision_info.html" with revision=merge2 %}
     </div>
     {% if merge1.deleted %}
-    <div class="alert alert-danger">
+    <div class="notification is-danger is-light">
       <strong>{% trans "You cannot merge with a deleted revision" %}</strong>
     </div>
     {% endif %}
   {% endif %}
 
-  <h1 class="page-header">{{ title }}</h1>
+  <h1 class="title">{{ title }}</h1>
 
   {% if revision and revision.deleted %}
-    <div class="warning">
+    <div class="notification is-warning is-light">
       <strong>{% trans "This revision has been deleted." %}</strong>
       <p>{% trans "Restoring to this revision will mark the article as deleted." %}</p>
     </div>

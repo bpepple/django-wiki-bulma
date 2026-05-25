@@ -27,6 +27,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles.apps.StaticFilesConfig",
     "django.contrib.admin.apps.AdminConfig",
     "django.contrib.admindocs.apps.AdminDocsConfig",
+    "django_simple_bulma",
     "sekizai",
     "sorl.thumbnail",
     "django_nyt.apps.DjangoNytConfig",
@@ -125,6 +126,32 @@ MEDIA_URL = "/media/"
 WIKI_ANONYMOUS_WRITE = True
 WIKI_ANONYMOUS_CREATE = False
 
-SESSION_COOKIE_SECURE = True
+SESSION_COOKIE_SECURE = False
 
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
+
+STATICFILES_FINDERS = [
+    "django.contrib.staticfiles.finders.FileSystemFinder",
+    "django.contrib.staticfiles.finders.AppDirectoriesFinder",
+    "django_simple_bulma.finders.SimpleBulmaFinder",
+]
+
+from django.contrib.messages import constants as message_constants  # noqa: E402
+
+MESSAGE_TAGS = {
+    message_constants.DEBUG: "notification is-light",
+    message_constants.INFO: "notification is-info is-light",
+    message_constants.SUCCESS: "notification is-success is-light",
+    message_constants.WARNING: "notification is-warning is-light",
+    message_constants.ERROR: "notification is-danger is-light",
+}
+
+BULMA_SETTINGS = {
+    "variables": {
+        "primary": "#0F9B8E",
+        "info": "#03719C",
+        "success": "#19647e",
+        "warning": "#fa9f42",
+        "danger": "#721817",
+    },
+}

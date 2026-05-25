@@ -5,9 +5,9 @@
 
 {% block wiki_contents %}
 
-<h1 class="page-header">{% trans "Deleted Articles" %}</h1>
+<h1 class="title">{% trans "Deleted Articles" %}</h1>
 {% if deleted_articles %}
-  <table class="table table-striped">
+  <table class="table is-striped is-fullwidth">
     <thead>
       <tr>
         <th>{% trans "Page Title" %}</th>
@@ -19,15 +19,19 @@
     {% for article in deleted_articles %}
       <tr>
         <td><a href="{{article.get_absolute_url}}">{{ article }}</a></td>
-        <td> {{article.modified}} </td>
-        <td><a href="{% url 'wiki:deleted' article_id=article.id %}?restore=1" class="btn btn-secondary"><span class="fa fa-repeat"></span>
-            {% trans "Restore" %}</a></td>
+        <td>{{article.modified}}</td>
+        <td>
+          <a href="{% url 'wiki:deleted' article_id=article.id %}?restore=1" class="button is-small">
+            <span class="icon"><i class="fa fa-repeat"></i></span>
+            <span>{% trans "Restore" %}</span>
+          </a>
+        </td>
       </tr>
     {% endfor %}
     </tbody>
   </table>
 {% else %}
-  <b> {% trans "No deleted articles to display" %} </b>
+  <p><strong>{% trans "No deleted articles to display" %}</strong></p>
 {% endif %}
 
 {% endblock %}

@@ -1,7 +1,7 @@
 {% load i18n sekizai_tags %}
 
-<div class="dropdown-divider"></div>
-  <a class="dropdown-item" href="{% url 'wiki:globalhistory' %}">
-    <i class="fa fa-clock"></i>
-    {% trans "Global history" %}
-  </a>
+<hr class="navbar-divider">
+<a class="navbar-item" href="{% url 'wiki:globalhistory' %}">
+  <span class="icon"><i class="fa fa-clock"></i></span>
+  <span>{% trans "Global history" %}</span>
+</a>

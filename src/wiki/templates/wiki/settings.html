@@ -7,16 +7,14 @@
 {% block wiki_contents_tab %}
 
   {% for form in forms %}
-  <form method="POST" class="form-horizontal settings-form" action="?f={{form.action}}">
-    <h3 class="page-header">{{ form.settings_form_headline }}</h3>
+  <form method="POST" class="settings-form" action="?f={{form.action}}">
+    <h3 class="title is-4">{{ form.settings_form_headline }}</h3>
     {% wiki_form form %}
-    <div class="form-group form-actions">
-      <div class="col-lg-10 col-lg-2-offset">
-        <button type="submit" name="save" value="1" class="btn btn-primary">
-          <span class="fa fa-check"></span>
-          {% trans "Save changes" %}
-        </button>
-      </div>
+    <div class="form-actions">
+      <button type="submit" name="save" value="1" class="button is-primary">
+        <span class="icon"><i class="fa fa-check"></i></span>
+        <span>{% trans "Save changes" %}</span>
+      </button>
     </div>
   </form>
   {% endfor %}

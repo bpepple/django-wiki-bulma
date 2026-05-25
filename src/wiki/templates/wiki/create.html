@@ -12,15 +12,15 @@
   {% if not create_form.slug.value %}
   //<![CDATA[
   (function($) {
-	  $(document).ready(function (){
-		  $("#id_title").keyup(function () {
-			  var e = $("#id_slug")[0];
-			  if(!e._changed) {
-			    slug = URLify(this.value, 50);
-				  e.value = slug;
-			  }
-	      });
-	  });
+    $(document).ready(function() {
+      $("#id_title").keyup(function() {
+        var e = $("#id_slug")[0];
+        if (!e._changed) {
+          slug = URLify(this.value, 50);
+          e.value = slug;
+        }
+      });
+    });
   })(jQuery);
   //]]>
   {% endif %}
@@ -28,20 +28,19 @@
   {% endaddtoblock %}
 
   {% include "wiki/includes/editormedia.html" %}
-  <h1 class="page-header">{% trans "Add new article" %}</h1>
+  <h1 class="title">{% trans "Add new article" %}</h1>
 
-  <form method="POST" class="form-horizontal">
+  <form method="POST">
     {% wiki_form create_form %}
-    <div class="form-group form-actions">
-      <div class="col-lg-2"></div>
-      <div class="col-lg-10">
-        <a href="{% url 'wiki:get' path=parent_urlpath.path %}" class="btn btn-secondary">
-          <span class="fa fa-arrow-left"></span>
-          {% trans "Go back" %}
+    <div class="form-actions">
+      <div class="buttons">
+        <a href="{% url 'wiki:get' path=parent_urlpath.path %}" class="button">
+          <span class="icon"><i class="fa fa-arrow-left"></i></span>
+          <span>{% trans "Go back" %}</span>
         </a>
-        <button type="submit" name="save_changes" class="btn btn-primary">
-          <span class="fa fa-plus"></span>
-          {% trans "Create article" %}
+        <button type="submit" name="save_changes" class="button is-primary">
+          <span class="icon"><i class="fa fa-plus"></i></span>
+          <span>{% trans "Create article" %}</span>
         </button>
       </div>
     </div>

@@ -5,25 +5,25 @@
 {% block wiki_pagetitle %}Permission Denied{% endblock %}
 
 {% block wiki_contents %}
-  <h1 class="page-header">{% trans "Permission Denied" %}</h1>
-  <p class="alert denied alert-danger">
-    <i class="fa fa-minus-circle"></i>
+  <h1 class="title">{% trans "Permission Denied" %}</h1>
+  <div class="notification is-danger is-light">
+    <span class="icon"><i class="fa fa-minus-circle"></i></span>
     {% trans "Sorry, you don't have permission to access this page." %}
-  </p>
+  </div>
   {% if article.current_revision.locked %}
-  <p class="alert alert-warning">
-    <i class="fa fa-lock"></i>
+  <div class="notification is-warning is-light">
+    <span class="icon"><i class="fa fa-lock"></i></span>
     {% trans "This article is locked for editing." %}
-  </p>
+  </div>
   {% endif %}
 
   <p>
   {% if not read_denied %}
-    <a href="{% url 'wiki:get' article_id=article.id path=urlpath.path %}" class="btn btn-secondary">
+    <a href="{% url 'wiki:get' article_id=article.id path=urlpath.path %}" class="button">
       {% trans "Back to article" %}
     </a>
   {% elif urlpath.parent %}
-    <a href="{% url 'wiki:get' path=urlpath.parent.path %}" class="btn btn-secondary">
+    <a href="{% url 'wiki:get' path=urlpath.parent.path %}" class="button">
       {% trans "Back to article" %}
     </a>
   {% endif %}
