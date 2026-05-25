@@ -70,3 +70,6 @@ env/
 *.db
 *.sqlite3
 __pycache__
+
+# Any AI files
+CLAUDE.md
