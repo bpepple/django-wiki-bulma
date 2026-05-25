@@ -111,6 +111,18 @@ artifacts = [
 clean_artifacts = false
 # clean_out_dir = true
 
+[dependency-groups]
+dev = [
+    "ruff==0.1.3",
+    "ddt==1.6.0",
+    "django-functest>=1.2,<1.6",
+    "pre-commit==3.5.0",
+    "pytest-cov",
+    "pytest-django",
+    "pytest-pythonpath",
+    "pytest>=6.2.5,<7.3",
+]
+
 [tool.hatch.publish.index]
 disable = true
 
